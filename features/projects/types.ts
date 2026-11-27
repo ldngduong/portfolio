@@ -5,14 +5,27 @@ import seev from '../../public/project/seev.webp';
 import railflow from '../../public/project/railflow.webp';
 import syncflow from '../../public/project/syncflow.webp';
 import arlab from '../../public/project/arlab.webp';
+import kivo from '../../public/project/kivo.webp';
+import kivoDetail from '../../public/project/kivo-detail.webp';
+import kivoSearch from '../../public/project/kivo-search.webp';
+import kivoBookmarks from '../../public/project/kivo-bookmarks.webp';
+import kivoSettings from '../../public/project/kivo-settings.webp';
 
 export interface ProjectFeature {
   title: string;
   description: string;
 }
 
+export interface ProjectScreenshot {
+  src: string | StaticImageData;
+  label: string;
+}
+
+export type ProjectCardType = 'detail' | 'link';
+
 export interface ProjectItem {
-  id: '01' | '02' | '03' | '04';
+  id: '01' | '02' | '03' | '04' | '05';
+  cardType: ProjectCardType;
   title: string;
   category?: string;
   meta?: string;
@@ -21,14 +34,61 @@ export interface ProjectItem {
   features: ProjectFeature[];
   techStack: string[];
   demoUrl?: string;
+  githubUrl?: string;
   figmaUrl?: string;
   image: string | StaticImageData;
+  screenshots?: ProjectScreenshot[];
   featured?: boolean;
 }
 
 export const ALL_PROJECTS_DATA: ProjectItem[] = [
   {
+    id: '05',
+    cardType: 'detail',
+    title: 'kivo.',
+    category: 'Personal Workspace App',
+    meta: '2026',
+    role: 'Designer & Full-Stack Developer',
+    description:
+      'A self-hosted, single-owner personal workspace with Kanban boards, SSRF-hardened bookmark previews, timezone-aware reminders, and encrypted provider integrations.',
+    features: [
+      {
+        title: 'Kanban Boards & Task Checklists',
+        description:
+          'Drag-and-drop task ordering across columns with priorities, due dates, checklists, task archiving, and Cloudflare R2 cover image uploads.',
+      },
+      {
+        title: 'Bookmarks & SSRF-Safe Previews',
+        description:
+          'Organizes saved links with collections and tags while extracting metadata safely via private-IP filtering and optional Firecrawl fallback.',
+      },
+      {
+        title: 'Timezone-Aware Reminders',
+        description:
+          'Schedules task and standalone reminders in IANA timezones with DST support, delivered through BullMQ queues and Resend email.',
+      },
+      {
+        title: 'Quick Search & Provider Settings',
+        description:
+          'Global Ctrl+K search across tasks and bookmarks, with AES-256-GCM encrypted per-account credentials for Resend, Cloudflare R2, and Firecrawl.',
+      },
+    ],
+    techStack: ['Vue 3', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'Redis', 'BullMQ', 'Tailwind CSS'],
+    demoUrl: 'https://kivo.duongle.dev',
+    githubUrl: 'https://github.com/ldngduong/kivo',
+    image: kivo,
+    screenshots: [
+      { src: kivo, label: 'Kanban Tasks Board' },
+      { src: kivoDetail, label: 'Task Detail & Checklist' },
+      { src: kivoSearch, label: 'Ctrl+K Quick Search' },
+      { src: kivoBookmarks, label: 'Bookmarks & Collections' },
+      { src: kivoSettings, label: 'Provider Settings' },
+    ],
+    featured: true,
+  },
+  {
     id: '01',
+    cardType: 'detail',
     title: 'Railflow',
     category: 'Full-Stack Web Platform',
     meta: '2025',
@@ -69,41 +129,43 @@ export const ALL_PROJECTS_DATA: ProjectItem[] = [
   },
   {
     id: '02',
+    cardType: 'detail',
     title: 'Seev',
     category: 'AI Career Intelligence',
     meta: '2026',
     role: 'Designer & Full-Stack Developer',
     description:
-      'An AI-powered platform for IT professionals to analyze CVs, assess job compatibility, and practice technical interviews.',
+      'An AI-powered career platform for IT candidates to audit CVs, evaluate fit against external job descriptions or links, and practice technical interviews.',
     features: [
       {
-        title: 'Automated Job Crawler',
+        title: 'Layout-Aware PDF & CV Audit',
         description:
-          'Scrapes and normalizes tech job listings from TopCV, ITViec, and VietnamWorks using an asynchronous FastAPI & Firecrawl pipeline.',
+          'Extracts structured CV text via pdfjs-dist and runs batched DeepSeek analysis with Zod schema validation and auto-repair retries.',
       },
       {
-        title: 'ATS Resume Scoring',
+        title: 'External JD & Link Research',
         description:
-          'Analyzes uploaded CVs (PDF) with OpenAI GPT-4o and DeepSeek to evaluate formatting, keyword relevance, and technical skill gaps.',
+          'Evaluates CV compatibility against pasted job descriptions or external job links scraped via Firecrawl with SSRF protection over BullMQ queues.',
       },
       {
-        title: 'Job-Fit Compatibility Match',
+        title: 'AI Mock Interview',
         description:
-          'Computes compatibility scores between applicant experience and active job requirements using BullMQ background queues.',
+          'Runs multi-turn technical interviews with speech-to-text support via Groq, timeout reconciliation, and structured evaluation reports.',
       },
       {
-        title: 'Real-Time Progress & Telemetry',
+        title: 'Real-Time Progress & Credit Ledger',
         description:
-          'Provides live WebSocket updates for crawling and scoring progress, with file storage managed on Cloudflare R2.',
+          'Streams worker progress via cookie-authenticated Socket.IO rooms, manages transactional reserve/refund credits in PostgreSQL, and stores CVs on Cloudflare R2.',
       },
     ],
-    techStack: ['React', 'NestJS', 'FastAPI', 'Python', 'PostgreSQL', 'Redis', 'OpenAI'],
+    techStack: ['React', 'TypeScript', 'NestJS', 'TypeORM', 'PostgreSQL', 'Redis', 'BullMQ', 'DeepSeek'],
     demoUrl: 'https://seev.duongle.dev',
     image: seev,
     featured: true,
   },
   {
     id: '03',
+    cardType: 'link',
     title: 'SyncFlow',
     category: 'SaaS Landing Page',
     meta: '2026',
@@ -119,6 +181,7 @@ export const ALL_PROJECTS_DATA: ProjectItem[] = [
   },
   {
     id: '04',
+    cardType: 'link',
     title: 'ArLab',
     category: 'Product Landing Page',
     meta: '2026',
@@ -133,9 +196,46 @@ export const ALL_PROJECTS_DATA: ProjectItem[] = [
   },
 ];
 
-type ProjectCopy = Required<Pick<ProjectItem, 'role' | 'category' | 'description' | 'features'>>;
+type ProjectCopy = Required<Pick<ProjectItem, 'role' | 'category' | 'description' | 'features'>> & {
+  screenshotLabels?: string[];
+};
 
 const vi: Record<ProjectItem['id'], ProjectCopy> = {
+  '05': {
+    category: 'Không gian làm việc cá nhân',
+    role: 'Thiết kế và phát triển full-stack',
+    description:
+      'Ứng dụng workspace cá nhân tự host cho một chủ sở hữu với bảng Kanban, bookmark chống SSRF, nhắc nhở theo múi giờ và cấu hình nhà cung cấp mã hóa đầu cuối.',
+    features: [
+      {
+        title: 'Bảng Kanban & Checklist công việc',
+        description:
+          'Kéo thả sắp xếp thứ tự giữa các cột theo lô, mức độ ưu tiên, hạn hoàn thành, lưu trữ task và tải ảnh bìa lên Cloudflare R2.',
+      },
+      {
+        title: 'Lưu trữ Bookmark & xem trước chống SSRF',
+        description:
+          'Phân loại liên kết bằng bộ sưu tập và thẻ tag, trích xuất metadata an toàn với bộ lọc IP nội bộ và tùy chọn Firecrawl.',
+      },
+      {
+        title: 'Nhắc nhở theo múi giờ địa phương',
+        description:
+          'Đặt lịch nhắc theo múi giờ IANA có xử lý DST, gửi qua hàng đợi BullMQ và email Resend tách biệt giữa nhắc tự động và thủ công.',
+      },
+      {
+        title: 'Tìm kiếm nhanh & cài đặt nhà cung cấp',
+        description:
+          'Tìm kiếm toàn cục Ctrl+K cho công việc và bookmark, lưu khóa Resend, Cloudflare R2 và Firecrawl bằng mã hóa AES-256-GCM.',
+      },
+    ],
+    screenshotLabels: [
+      'Bảng công việc Kanban',
+      'Chi tiết công việc & Checklist',
+      'Tìm kiếm nhanh Ctrl+K',
+      'Quản lý Bookmark & Bộ sưu tập',
+      'Cài đặt nhà cung cấp',
+    ],
+  },
   '01': {
     category: 'Nền tảng web full-stack',
     role: 'Thiết kế và phát triển full-stack',
@@ -151,12 +251,12 @@ const vi: Record<ProjectItem['id'], ProjectCopy> = {
   '02': {
     category: 'Công cụ AI hỗ trợ tìm việc',
     role: 'Thiết kế và phát triển full-stack',
-    description: 'Công cụ AI cho ứng viên ngành IT, hỗ trợ phân tích CV, đánh giá mức độ phù hợp với vị trí tuyển dụng và luyện phỏng vấn kỹ thuật.',
+    description: 'Nền tảng AI cho ứng viên ngành IT, hỗ trợ phân tích CV, đánh giá mức độ phù hợp với JD hoặc liên kết tuyển dụng và luyện phỏng vấn kỹ thuật.',
     features: [
-      { title: 'Thu thập tin tuyển dụng', description: 'Thu thập và chuẩn hóa tin tuyển dụng IT từ TopCV, ITviec và VietnamWorks bằng quy trình bất đồng bộ với FastAPI và Firecrawl.' },
-      { title: 'Chấm điểm CV theo tiêu chí ATS', description: 'Dùng GPT-4o và DeepSeek để phân tích định dạng, từ khóa và kỹ năng còn thiếu trong CV dạng PDF.' },
-      { title: 'Đánh giá mức độ phù hợp với vị trí', description: 'Đối chiếu kinh nghiệm trong CV với yêu cầu tuyển dụng và xử lý tác vụ qua hàng đợi BullMQ.' },
-      { title: 'Cập nhật tiến độ theo thời gian thực', description: 'Dùng WebSocket để báo tiến độ thu thập dữ liệu và chấm điểm. Tệp được lưu trên Cloudflare R2.' },
+      { title: 'Phân tích PDF & đánh giá CV', description: 'Trích xuất văn bản giữ bố cục bằng pdfjs-dist và chấm điểm theo batch với DeepSeek, kiểm tra và tự sửa JSON qua Zod.' },
+      { title: 'Đánh giá độ hợp với JD & liên kết ngoài', description: 'Đối chiếu CV với JD nhập tay hoặc liên kết tuyển dụng thu thập qua Firecrawl (có chặn SSRF), xử lý bất đồng bộ bằng hàng đợi BullMQ.' },
+      { title: 'Phỏng vấn thử với AI', description: 'Mô phỏng phỏng vấn nhiều lượt có hỗ trợ giọng nói qua Groq, tự dọn phiên quá hạn và xuất báo cáo đánh giá chi tiết.' },
+      { title: 'Tiến độ thời gian thực & ví credit', description: 'Đẩy tiến độ xử lý qua Socket.IO theo phòng riêng, quản lý trừ/hoàn credit theo transaction trong PostgreSQL và lưu tệp trên Cloudflare R2.' },
     ],
   },
   '03': {
@@ -174,5 +274,26 @@ const vi: Record<ProjectItem['id'], ProjectCopy> = {
 };
 
 export function getProjects(locale: Locale): ProjectItem[] {
-  return locale === 'en' ? ALL_PROJECTS_DATA : ALL_PROJECTS_DATA.map((project) => ({ ...project, ...vi[project.id] }));
+  if (locale === 'en') {
+    return ALL_PROJECTS_DATA;
+  }
+  return ALL_PROJECTS_DATA.map((project) => {
+    const localized = vi[project.id];
+    const screenshots =
+      project.screenshots && localized.screenshotLabels
+        ? project.screenshots.map((shot, idx) => ({
+            ...shot,
+            label: localized.screenshotLabels?.[idx] ?? shot.label,
+          }))
+        : project.screenshots;
+
+    return {
+      ...project,
+      category: localized.category,
+      role: localized.role,
+      description: localized.description,
+      features: localized.features,
+      screenshots,
+    };
+  });
 }

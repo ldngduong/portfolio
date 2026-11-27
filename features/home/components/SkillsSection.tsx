@@ -6,6 +6,7 @@ import { CardCornerPixelBloom } from '@/components/common/CardCornerPixelBloom';
 import {
   SiNextdotjs,
   SiReact,
+  SiVuedotjs,
   SiTypescript,
   SiTailwindcss,
   SiShadcnui,
@@ -41,6 +42,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       { name: 'Next.js', icon: SiNextdotjs, color: 'currentColor' },
       { name: 'React', icon: SiReact, color: '#00D8FF' },
+      { name: 'Vue.js', icon: SiVuedotjs, color: '#4FC08D' },
       { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
       { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38BDF8' },
       { name: 'shadcn/ui', icon: SiShadcnui, color: 'currentColor' },
